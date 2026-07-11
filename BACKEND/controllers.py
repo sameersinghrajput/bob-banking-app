@@ -1,5 +1,5 @@
 """
-controllers.py — Flask-aware request handlers.
+controllers.py - Flask-aware request handlers.
 Reads form data, manages sessions, delegates to services, renders templates.
 """
 from decimal import Decimal, InvalidOperation
@@ -147,19 +147,32 @@ def withdraw_controller():
 
     if request.method == "POST":
         raw = request.form.get("amount", "")
-        amount, err = _parse_amount(raw)
 
-        if err:
-            flash(err, "error")
+        # Validation check 1: amount field must not be empty
+        if not raw or not raw.strip():
+            flash("Amount is required", "error")
             balance = services.get_balance(session["customer_id"])
             return render_template("withdraw.html", balance=balance)
 
+        # Validation check 2: amount must be a positive number
+        try:
+            amount = float(raw.strip())
+        except ValueError:
+            flash("Amount must be greater than zero", "error")
+            balance = services.get_balance(session["customer_id"])
+            return render_template("withdraw.html", balance=balance)
         if amount <= 0:
-            flash("Withdrawal amount must be greater than zero.", "error")
+            flash("Amount must be greater than zero", "error")
             balance = services.get_balance(session["customer_id"])
             return render_template("withdraw.html", balance=balance)
 
-        new_balance, ok = services.withdraw(session["customer_id"], float(amount))
+        # Validation check 3: amount must not exceed current balance
+        balance = services.get_balance(session["customer_id"])
+        if amount > balance:
+            flash("Insufficient funds", "error")
+            return render_template("withdraw.html", balance=balance)
+
+        new_balance, ok = services.withdraw(session["customer_id"], amount)
         if not ok:
             flash(
                 f"Insufficient funds. Your current balance is ${new_balance:,.2f}.",
