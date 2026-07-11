@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — BankApp{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2 class="fw-semibold">Welcome, {{ customer_name }}!</h2>
+        <p class="text-muted">Here is a summary of your account.</p>
+    </div>
+</div>
+
+<!-- Balance card -->
+<div class="row mb-4">
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card balance-card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <strong>Current Balance</strong>
+            </div>
+            <div class="card-body text-center py-4">
+                <span class="display-5 fw-bold text-success">${{ "%.2f"|format(balance) }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action buttons -->
+<div class="row g-3">
+    <div class="col-auto">
+        <a href="{{ url_for('deposit') }}" class="btn btn-success btn-lg px-4">
+            &#8593; Deposit
+        </a>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('withdraw') }}" class="btn btn-warning btn-lg px-4">
+            &#8595; Withdraw
+        </a>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary btn-lg px-4">
+            Logout
+        </a>
+    </div>
+</div>
+{% endblock %}

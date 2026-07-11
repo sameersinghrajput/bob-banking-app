@@ -1,0 +1,23 @@
+# Virtual environment
+BACKEND/venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# SQLite database (runtime artefact)
+*.db
+
+# Pytest cache
+.pytest_cache/
+
+# Bob IDE internals
+.bob/
+
+# Documentation / lab files (excluded per push spec)
+docs/
+
+# OS artefacts
+.DS_Store
+Thumbs.db

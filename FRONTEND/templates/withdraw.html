@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Withdraw — BankApp{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 col-md-8 col-lg-5">
+
+        <h2 class="fw-semibold mb-1">Withdraw Funds</h2>
+
+        <!-- Current balance reminder -->
+        <p class="text-muted mb-4">
+            Available balance:
+            <strong class="text-success">${{ "%.2f"|format(balance) }}</strong>
+        </p>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form action="{{ url_for('withdraw') }}" method="POST" novalidate>
+                    <div class="mb-4">
+                        <label for="amount" class="form-label">Amount to Withdraw ($)</label>
+                        <input
+                            type="number"
+                            class="form-control form-control-lg"
+                            id="amount"
+                            name="amount"
+                            placeholder="0.00"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        />
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg flex-fill">
+                            &#8595; Withdraw
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <p class="mt-3">
+            <a href="{{ url_for('dashboard') }}">&larr; Back to Dashboard</a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}
